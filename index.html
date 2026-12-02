@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Swarmforge Arena</title>
+<meta name="description" content="Swarmforge Arena – kosmiczna strzelanka 2D: buduj statek z części i przebij się przez fale dronów do Rdzenia AI.">
+<meta name="theme-color" content="#02030a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Swarmforge">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+  /* gra mieści się w bezpiecznym obszarze ekranu (wycięcie, pasek „home” na telefonach) */
+  body { box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  #rotate { position: fixed; inset: 0; z-index: 10; background: #02030a; color: #9ab; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 18px ui-monospace, Menlo, monospace; text-align: center; padding: 24px; }
+  #rotate[hidden] { display: none; }
+  #rotate p { color: #5ff; margin: 12px 0 0; font-size: 20px; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="rotate" hidden>
+  <svg viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="#5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="8" width="24" height="40" rx="4"/><path d="M50 40a18 18 0 0 1-18 16M36 52l-4 4 4 4"/></svg>
+  <p data-pl="Obróć telefon poziomo" data-en="Turn your phone sideways">Obróć telefon poziomo</p>
+  <small data-pl="Swarmforge Arena działa w orientacji poziomej" data-en="Swarmforge Arena is played in landscape">Swarmforge Arena działa w orientacji poziomej</small>
+</div>
+<script src="gra.js?v=1.0.0c"></script>
+</body>
+</html>

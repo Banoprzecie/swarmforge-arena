@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="icons/icon-192.png">
+<title>Swarmforge Arena — co nowego / what's new</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Układ: ekran z gry — neonowy nagłówek, pasek skrótów, sekcje jak panele HUD z ramką w kolorze tematu.
+   Strona celowo tylko ciemna (wygląd gry), wszystkie kolory ustawione jawnie. */
+:root {
+  --bg: #04060f;
+  --panel: #0a1022;
+  --panel-2: #0e1730;
+  --line: #1d2a4a;
+  --fg: #dde6f5;
+  --muted: #8b98b5;
+  --cyan: #55ffff;
+  --gold: #ffd700;
+  --green: #4dff88;
+  --orange: #ff9b3d;
+  --red: #ff5a6e;
+  --violet: #c77dff;
+  --blue: #4da6ff;
+  --font-display: "Chakra Petch", "JetBrains Mono", ui-monospace, monospace;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  background-image: radial-gradient(1px 1px at 12% 18%, #ffffff55 50%, transparent 51%), radial-gradient(1px 1px at 78% 8%, #ffffff44 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 42%, #ffffff33 50%, transparent 51%), radial-gradient(1px 1px at 28% 71%, #ffffff44 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 66%, #ffffff33 50%, transparent 51%), radial-gradient(1px 1px at 45% 92%, #ffffff44 50%, transparent 51%);
+  background-attachment: fixed;
+}
+.wrap { max-width: 920px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+a { color: var(--cyan); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* nagłówek */
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 56px); padding-bottom: 36px;
+  text-align: center; border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse 70% 90% at 50% 0%, #0b2a3a 0%, transparent 70%);
+}
+.hero .inner { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+h1 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(38px, 8vw, 72px); line-height: 1.05; margin: 10px 0 6px;
+  color: var(--cyan); letter-spacing: 0.04em; text-shadow: 0 0 18px #55ffff88, 0 0 42px #55ffff33; text-wrap: balance;
+}
+.version { font-family: var(--font-mono); font-size: 15px; color: var(--muted); }
+.version b { color: var(--fg); }
+.lead { max-width: 60ch; margin: 18px auto 0; color: #c3cde2; }
+.play {
+  display: inline-block; margin-top: 22px; padding: 12px 26px; font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: 0.08em;
+  color: var(--bg); background: var(--cyan); text-decoration: none; border-radius: 3px; box-shadow: 0 0 22px #55ffff66;
+}
+.play:hover { background: #aaffff; }
+
+/* spis */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 26px 0 8px; padding: 0; list-style: none; }
+.toc a {
+  display: block; padding: 5px 11px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); text-decoration: none;
+  border: 1px solid var(--line); border-radius: 3px; background: var(--panel);
+}
+.toc a:hover { color: var(--cyan); border-color: var(--cyan); }
+
+/* najważniejsze */
+.highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 32px 0 8px; }
+.hl { padding: 16px 16px 14px; background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--c, var(--cyan)); min-width: 0; }
+.hl strong { display: block; font-family: var(--font-display); font-size: 18px; color: var(--c, var(--cyan)); margin-bottom: 4px; }
+.hl span { color: #c3cde2; font-size: 15px; }
+
+/* sekcje jak panele HUD */
+section { margin-top: 34px; padding: 22px 22px 8px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-left: 3px solid var(--c, var(--cyan)); scroll-margin-top: 16px; min-width: 0; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 24px; margin: 0 0 4px; color: var(--c, var(--cyan)); letter-spacing: 0.03em; text-wrap: balance; }
+.sub { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+h3 { font-family: var(--font-display); font-size: 17px; margin: 18px 0 6px; color: var(--fg); }
+ul { margin: 0 0 14px; padding-left: 20px; }
+li { margin: 4px 0; max-width: 72ch; }
+li::marker { color: var(--c, var(--cyan)); }
+b, strong { color: #ffffff; font-weight: 600; }
+.k { font-family: var(--font-mono); font-size: 0.92em; padding: 1px 6px; border: 1px solid var(--line); border-radius: 3px; background: #0b1328; color: var(--fg); white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 12px; padding: 1px 7px; border-radius: 3px; border: 1px solid currentColor; vertical-align: 1px; white-space: nowrap; }
+.tiers { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.tiers span { font-family: var(--font-mono); font-size: 14px; }
+
+/* tabela balansu */
+.table-wrap { overflow-x: auto; margin: 6px 0 16px; }
+table { border-collapse: collapse; font-family: var(--font-mono); font-size: 14px; min-width: 420px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 14px; text-align: right; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+td.old { color: var(--red); text-decoration: line-through; text-decoration-color: #ff5a6e88; }
+td.new { color: var(--green); font-weight: 700; }
+.bar { display: inline-block; height: 8px; background: var(--green); vertical-align: 1px; margin-right: 8px; box-shadow: 0 0 8px #4dff8866; }
+.note { font-size: 14px; color: var(--muted); }
+
+footer { margin-top: 44px; text-align: center; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+@media (max-width: 520px) { section { padding: 18px 14px 6px; } h2 { font-size: 21px; } }
+@media (prefers-reduced-motion: no-preference) { .play { transition: background 0.15s; } }
+
+/* przełącznik języka */
+.lang { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 14px); right: max(16px, env(safe-area-inset-right, 0px)); display: flex; gap: 4px; z-index: 5; }
+.lang button {
+  font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; padding: 6px 12px; cursor: pointer;
+  color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 3px;
+}
+.lang button[aria-pressed="true"] { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+.lang button:hover { color: var(--fg); border-color: var(--cyan); }
+.lang button[aria-pressed="true"]:hover { color: var(--bg); }
+.hero { position: relative; }
+
+body { margin: 0; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+</style>
+</head>
+<body>
+
+
+
+<div class="lang" role="group" aria-label="Language / Język">
+  <button type="button" id="btn-en" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" id="btn-pl" data-lang="pl" aria-pressed="false">PL</button>
+</div>
+<div id="lang-en" lang="en">
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">Changes from 29 November – 1 December 2026</div>
+    <h1>SWARMFORGE ARENA</h1>
+    <div class="version">version <b>1.0.0c</b></div>
+    <p class="lead">Everything that changed since yesterday, in one place. Most of these changes come from your feedback after playing.</p>
+    <a class="play" href="./">PLAY</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <ul class="toc" aria-label="Contents">
+    <li><a href="#en-100c">2 December · 1.0.0c</a></li>
+    <li><a href="#en-100b">2 December · 1.0.0b</a></li>
+    <li><a href="#en-100a">2 December · 1.0.0a</a></li>
+    <li><a href="#en-100">1 December · 1.0.0</a></li>
+    <li><a href="#en-1161">1 December · 1.16.1</a></li>
+    <li><a href="#en-1160">1 December · 1.16.0</a></li>
+    <li><a href="#en-1155">1 December · 1.15.5</a></li>
+    <li><a href="#en-1154">1 December · 1.15.4</a></li>
+    <li><a href="#en-115">30 November · 1.15</a></li>
+    <li><a href="#en-latest">30 November · 1.14</a></li>
+    <li><a href="#en-training">Training ground</a></li>
+    <li><a href="#en-modes">New modes</a></li>
+    <li><a href="#en-goals">Goals and cosmetics</a></li>
+    <li><a href="#en-parasite">Parasite</a></li>
+    <li><a href="#en-ship">Ship look</a></li>
+    <li><a href="#en-menu">Menus and screens</a></li>
+    <li><a href="#en-phone">Phone</a></li>
+    <li><a href="#en-feel">Game feel</a></li>
+    <li><a href="#en-pacts">Pacts</a></li>
+    <li><a href="#en-balance">Balance</a></li>
+    <li><a href="#en-settings">Settings</a></li>
+    <li><a href="#en-fixes">Fixes</a></li>
+  </ul>
+
+  <section id="en-100c" style="--c: var(--green)">
+    <h2>2 December — version 1.0.0c</h2>
+    <p class="sub">newest changes</p>
+    <ul>
+      <li><b>Every ship has its own signature gear</b>. Each new part works on any ship and gives an extra bonus on its own ship. They also drop as rare loot:
+        <ul>
+          <li><b>Fortress</b>: now with a <b>rocket launcher</b> and the <b>EMP coil bridge</b> — every 10 s a pulse destroys enemy shots near the ship; the EMP wave recharges the coil instantly.</li>
+          <li><b>Engineer</b>: now with a <b>laser</b> and the <b>Workshop bridge</b> — parts repair themselves after 5 s without being hit; turrets +25% damage and fast repair near a turret.</li>
+          <li><b>Hunter</b>: now with a <b>flamethrower</b> and the <b>Pursuit engine</b> — dash recharges 25% faster; during Time slow +40% speed and 2× faster dash.</li>
+          <li><b>Juggernaut</b>: <b>Spiked wings</b> (130 durability) — collisions hurt enemies and you take half damage from them; Ram +25% damage per wing.</li>
+          <li><b>Wraith</b>: the <b>Cloaking bridge</b> — the first shot after a dash deals ×2 damage, after Invisibility ×3.</li>
+          <li><b>Twin</b>: now starts with <b>wings with two guns</b>.</li>
+        </ul>
+      </li>
+      <li><b>Ship skills rebalanced</b>:
+        <ul>
+          <li><b>Overload</b> (Standard): cooldown 30 → 22 s and it instantly recharges your dash.</li>
+          <li><b>EMP wave</b> (Fortress): range 450 → 550, stun 2.5 → 3.5 s (bosses 1 → 1.5 s).</li>
+          <li><b>Turret</b> (Engineer): deals 35% of your weapon's power (so it keeps up late in the game), lasts 20 s, up to 3 at once.</li>
+          <li><b>Ram</b> (Juggernaut): +30% of the enemy's health as damage (bosses 4%), 1.5 s stun, cooldown 14 → 12 s.</li>
+        </ul>
+      </li>
+      <li>Fixed: in English, card descriptions could spill outside the card frame.</li>
+    </ul>
+  </section>
+
+  <section id="en-100b" style="--c: var(--green)">
+    <h2>2 December — version 1.0.0b</h2>
+    <p class="sub">earlier the same day</p>
+    <ul>
+      <li><b>New ship: Hurricane</b> (unlocked by the new goal “Hurricane of fire”: destroy 1000 enemies in total). A minigun that spins up in 4 s instead of 6, two <b>cooler wings</b> and the skill <b>Full spin</b>: the minigun instantly reaches full speed and doesn't heat up for 6 s.</li>
+      <li><b>New part: Cooler wing</b> — the minigun heats up 15% slower per wing and loses barrel speed 2× slower when you pause. Its radiator fins glow as the gun heats up. It can also drop from drones and microdrones.</li>
+      <li><b>Shieldbearers</b> turn 30% slower. <b>Fire, frost, lightning and gravity</b> now pass straight through their shield, and shots with a pierce chance can break through it (at half damage, with a “PIERCED!” flash).</li>
+      <li><b>Flamethrower</b>: about 20% more range, and a hit sets enemies on fire for <b>20 s</b> (bosses 6 s). More hits refresh the fire but don't stack it — overall it burns more than twice as much as before. Burning enemies are outlined in orange on the minimap.</li>
+      <li><b>Frost</b>: chilled (slowed) enemies take +25% damage from everything. Frozen ones still take double damage.</li>
+      <li><b>Electric arc</b>: jumps to 4 enemies instead of 3.</li>
+    </ul>
+  </section>
+
+  <section id="en-100a" style="--c: var(--green)">
+    <h2>2 December — version 1.0.0a</h2>
+    <p class="sub">earlier the same day</p>
+    <ul>
+      <li><b>The Colossus is a ram, not a bullet hose</b>: it fires about 60% fewer shots and charges every third attack instead of every fourth. Its heavy volley has 4 balls instead of 5, and its shockwave is a single ring with two wide gaps you can fly through without dashing. A second ring appears only in later sectors once the Colossus is below half health — with the gaps in the same place.</li>
+      <li>Telemetry now also records your Workshop level, so we can see how hard bosses are for players without permanent upgrades.</li>
+    </ul>
+  </section>
+
+  <section id="en-100" style="--c: var(--gold)">
+    <h2>1 December — Swarmforge Arena 1.0.0: new address</h2>
+    <p class="sub">the day before</p>
+    <ul>
+      <li><b>The game has a new address: <a href="https://banoprzecie.github.io/swarmforge-arena/">banoprzecie.github.io/swarmforge-arena</a></b>. The old address (…/gwiezdna-arena/) now just sends you here automatically. Update your bookmarks — and if you added the game to your phone's home screen, add it again from the new address.</li>
+      <li><b>Your progress comes with you</b>: saves, Workshop cores, goals and settings are kept, because both addresses are on the same site.</li>
+      <li><b>Version numbering starts over at 1.0.0</b> together with the new name. Versions 1.x–1.16 below were the test period under the working title (Star Arena).</li>
+    </ul>
+  </section>
+
+  <section id="en-1161" style="--c: var(--green)">
+    <h2>1 December — version 1.16.1: the game is called Swarmforge Arena</h2>
+    <p class="sub">earlier the same day</p>
+    <ul>
+      <li><b>Final name: Swarmforge Arena</b> (short: Swarmforge) — a swarm of drones from the AI Core's factory, and you fighting it in the arena. “Droneforge” from 1.16.0 turned out to be too close to an existing trademark of a drone company, so we changed it before the Steam page. The icon stays the same. Your progress, saves and settings carry over unchanged.</li>
+    </ul>
+  </section>
+
+  <section id="en-1160" style="--c: var(--green)">
+    <h2>1 December — version 1.16.0: new name and icon</h2>
+    <p class="sub">earlier the same day</p>
+    <ul>
+      <li><b>New name: Droneforge</b>, with a new icon (a drone with a glowing sensor eye inside a neon factory gate, lit by the forge). The subtitle under the name in the main menu is gone. Your progress, saves and settings carry over unchanged.</li>
+      <li><b>Big “PART DESTROYED” message</b>: when you lose a part, its name (e.g. LEFT WING) appears in large letters in the middle of the screen with a separate sound, so you know right away what you lost — especially on phones.</li>
+      <li><b>Dash and skill pulse when ready</b>: the buttons (phone) and icons (PC) flash at the moment they recharge and keep gently pulsing while ready. The skill also plays a short chime.</li>
+      <li><b>Set progress on loot</b>: a part on the ground that belongs to a set you're already collecting shows a green “2/3” badge (how many set parts you'll have after mounting it). The trader's offers show it too.</li>
+      <li><b>One “Automatic fire” option</b> instead of separate automatic fire and automatic aim: when on, the ship aims and fires by itself.</li>
+      <li><b>Minimap can be turned off</b> (Settings → Graphics). Without it, colored arrows around your ship point to loot outside the screen (parts in their quality color, power-ups, the trader and the cache).</li>
+      <li><b>Tap a part to inspect it</b> (phone): instead of flying up to it and pressing Q, just tap the part on the screen to open its window.</li>
+      <li><b>Phones</b>: on short screens the minimap takes at most 20% of the height, and the touch buttons sit a bit higher above the bottom edge (away from the gesture bar).</li>
+    </ul>
+  </section>
+
+  <section id="en-1155" style="--c: var(--green)">
+    <h2>1 December — version 1.15.5</h2>
+    <p class="sub">earlier the same day</p>
+    <ul>
+      <li><b>Overtime and endless runs are saved</b>: after winning and choosing “Continue endlessly — wave 31+”, quitting to the menu used to lose the run. Now the game autosaves at the start of every wave, and the main menu shows <b>“Continue overtime (wave N)”</b>. This save is separate, so it never overwrites a saved campaign or expedition.</li>
+      <li><b>Faster waves after wave 30</b>: enemies arrive 40% faster at wave 31 and keep speeding up (up to 4× at wave 40+). When fewer than 6 enemies are left on the arena, the next ones come in groups of 4, so there's no more waiting for stragglers.</li>
+      <li><b>Easier to grab power-ups</b>: the pickup range of timed power-ups and repair kits is 3× larger.</li>
+      <li><b>Bigger storage</b>: a new Workshop upgrade adds storage slots (up to 5 in total, 15 / 25 / 40 / 60 ◆). At the cache you can leave several parts — enough for a whole ship — and they're all mounted at the start of the next campaign (two wings go left and right; extra parts for the same slot go to the cargo hold). With full storage, a new part replaces the oldest one.</li>
+    </ul>
+  </section>
+
+  <section id="en-1154" style="--c: var(--green)">
+    <h2>1 December — version 1.15.4</h2>
+    <p class="sub">earlier the same day</p>
+    <ul>
+      <li><b>Gentler Colossus in sector 2</b> (wave 10 of the campaign, where most runs ended): 20% less damage from bullets and ramming. Everywhere, the Colossus now stops and flashes red with a growing ring before charging (0.9 s in sector 2, 0.6 s elsewhere), so there is time to dash aside.</li>
+      <li><b>Clearer sniper aim</b>: aiming takes 1.3 s instead of 1.0 s, the direction locks 0.4 s before the shot (was 0.2 s) and the locked line turns red and flickers. The line is thicker and keeps its thickness with the zoomed-out camera.</li>
+      <li><b>Flamethrower visible on phones</b>: with low graphics (often switched on automatically on phones) the flames were not drawn at all. Now they always show as orange puffs.</li>
+      <li><b>Loot no longer lands outside the map</b>, e.g. from a convoy destroyed at the edge.</li>
+      <li><b>English by default</b>: on the very first launch the game starts in English (switch with L in the main menu or in Settings). Players who already played keep Polish.</li>
+      <li><b>More detailed anonymous statistics</b>: total run time (also across loading a save), how the final hit landed (bullet, collision, charge, beam, mine…) and how much health the boss had left.</li>
+    </ul>
+  </section>
+
+  <section id="en-115" style="--c: var(--green)">
+    <h2>30 November — versions 1.15.0–1.15.3</h2>
+    <p class="sub">the day before</p>
+    <ul>
+      <li><b>Drones with detailed models</b>: every enemy is now clearly a drone from the same factory, run by the AI Core — dark armored hulls, a glowing sensor eye in the type's color, thrusters and role details (gun pods, a ram, a sniper scope, repair arms, a mine drum, quadcopter rotors, a shield emitter, a turret with twin cannons). The Guide has a new “Story” section.</li>
+      <li><b>Effect icons</b>: instead of lines of text, a row of icons under the top-left panel shows dash and skill (with a cooldown sweep), shield generator, timed bonuses, active pacts with their penalty, mutators, sets, curses and parasites. Hover over an icon on PC for a description.</li>
+      <li><b>Tutorial hints appear only once</b> — ever, not every run.</li>
+      <li><b>More punch</b>: longer hit-stop on heavy hits, part loss and elite kills, a micro hit-stop for big drones, a coin sound when collecting credits and a big “+N ₡ for the wave” with a short fanfare after each wave.</li>
+      <li><b>Bigger buttons on phones</b>: on touch screens everything is 30% larger (menus, buttons and the game itself), and the main menu uses two columns of large buttons.</li>
+      <li><b>Bosses are factory machines too</b> (1.15.1): the Swarm Mother is a drone carrier with opening hangars, the Colossus an armored ram with plates, a plough and side engines, the Eye a mechanical sensor with a camera-like iris, the Hive a drone factory with drones in its cells, and the Arena Guardian a defender of the AI Core with gun arms and a glowing core. All battle signals stay (shields, iris direction and beam colors, the swarm ring, Guardian phases).</li>
+      <li><b>The camera is zoomed out</b> (1.15.1): you see about 20% more of the arena on PC and about 50% more on phones, so the bigger models no longer fill the screen.</li>
+      <li><b>Minimap on phones at the bottom</b> (1.15.2): it no longer covers the middle of the screen and is 10% smaller. The “Next” button between waves sits just above it.</li>
+      <li><b>Ship schematic in quality colors</b> (1.15.3): in the HUD each part — fill, outline and the weapon/wing/engine/bridge model — is drawn in the color of its quality. Durability shows as brightness; a destroyed part is gray.</li>
+      <li><b>Flamethrower fixed</b> (1.15.3): its flames reached only about 200 px, while drones keep 200–320 px away and back off, so the fire almost never hit them. Range is now about 330 px.</li>
+      <li><b>Rarer good loot early on</b> (1.15.3): at wave 1 a drone drops white 76% / green 19% / blue 5% (was 61/25/10, plus 4% purple and orange). Purple parts drop from regular enemies from wave 4 and orange from wave 8; cursed parts from wave 5. Late waves stay rewarding.</li>
+      <li><b>Last-chance parts</b> (1.15.3): only Last Breath keeps its curse until the end of the run. The curses of the Wraith Wing, Kamikaze Engine and Void Heart only apply while the part is mounted.</li>
+    </ul>
+  </section>
+
+  <section id="en-latest" style="--c: var(--gold)">
+    <h2>30 November — versions 1.14.14–1.14.20</h2>
+    <p class="sub">earlier changes</p>
+    <ul>
+      <li><b>Collisions fixed</b>: ramming into an enemy could hit you every frame until a pact saved you. Now a collision deals damage once, pushes you clear of the enemy and gives 0.5 s of protection.</li>
+      <li><b>Overtime</b>: after winning the Campaign or an Expedition you can press <b>“Continue endlessly — wave 31+”</b> and keep flying with the same ship, parts and cards (with a full repair). From wave 31, every wave brings more and stronger enemies, more elites and rare enemies (medics, minelayers, assassins, parasites), at least one roaming boss, and from wave 40 two bosses at once. Cores for overtime count only the waves after the victory.</li>
+      <li><b>Every weapon has its own music</b> (18 tracks), each in calm, battle, bigger battle, boss and last-chance versions:
+        <ul>
+          <li>ballistic weapons: percussive and aggressive — the more shots per second, the faster and denser (the minigun is the wildest);</li>
+          <li>rocket weapons: opera — choir, timpani, soprano;</li>
+          <li>laser weapons: synthwave — steady beat, precise arpeggios;</li>
+          <li>elemental weapons: classical — fiery strings, a frosty sonata with bells, stormy pizzicato and a gravity organ fugue.</li>
+          <li>Last Breath (the last-chance weapon): very aggressive techno — distorted kick, acid bass, 150–180 BPM.</li>
+        </ul>
+      </li>
+      <li><b>Enemy shots are 10% slower</b>.</li>
+      <li><b>The “Recycling” card</b> appears about 3× less often and stops appearing once you have +10 repair per enemy.</li>
+      <li><b>Phone mode</b>: the game detects a phone or tablet by itself. On touch screens the HUD is minimal: only credits in the top-left corner, part health as percentages (no names) in the bottom-left, nothing on the right. The map is clearer, and the “Next / Send trader away” button appears at the bottom under the map only when you can skip the wait. Enemies are 10% slower and their shots 15% slower on touch screens.</li>
+      <li><b>Wave end clears enemy shots</b>, so you can no longer die after beating a wave.</li>
+      <li><b>The stash</b> now appears in Expedition too (before only in the Campaign) and is never skipped, even on the “Fast track” route.</li>
+      <li><b>Damaged cards</b> no longer appear from player level 12.</li>
+      <li><b>Aim assist on phones</b>: on touch screens your shots gently curve toward the enemy ahead of them (up to about 30°) and hit from slightly further away. You can turn it off in Settings → Controls. On PC nothing changes.</li>
+      <li><b>The main menu no longer scrolls</b>: on smaller screens (e.g. a phone held sideways) the whole menu shrinks to fit.</li>
+      <li><b>Weaker weapons buffed</b> (damage per second against a single enemy, before → now):
+        <ul>
+          <li>Scrap thrower: 70 → 119 (fires faster, hits harder);</li>
+          <li>Flamethrower: 96 → 144, and longer range (about 220 → 310);</li>
+          <li>Arc: 69 → 93;</li>
+          <li>Gravity cannon: 38 → 67 (still the best against groups);</li>
+          <li>Frost cannon: 126 → 143; Flak cannon: 76 → 94; Scatter cannon: longer range.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <div class="highlights">
+    <div class="hl" style="--c: var(--green)"><strong>Training ground</strong><span>A new tutorial, required for new players.</span></div>
+    <div class="hl" style="--c: var(--gold)"><strong>Boss rush</strong><span>A new timed mode, plus a daily challenge leaderboard.</span></div>
+    <div class="hl" style="--c: var(--cyan)"><strong>Part models</strong><span>The minigun has spinning barrels, the laser a glowing lens. Every part looks different.</span></div>
+    <div class="hl" style="--c: var(--violet)"><strong>26 goals</strong><span>Up from 14, with new colors, engine trails and hull patterns as rewards.</span></div>
+    <div class="hl" style="--c: #c6ff3d"><strong>Parasite</strong><span>A new enemy that latches onto your ship and disables parts.</span></div>
+    <div class="hl" style="--c: var(--orange)"><strong>Gentler late waves</strong><span>Wave 21 takes about 1.5 min of fire instead of over 5 min.</span></div>
+  </div>
+
+  <section id="en-training" style="--c: var(--green)">
+    <h2>Training ground</h2>
+    <p class="sub">tutorial in the main menu</p>
+    <ul>
+      <li>11 short lessons with stationary targets that don't shoot back:
+        <ul>
+          <li>flight and engine, dash, weapon;</li>
+          <li>knockback and COMBO into a rock, frost, laser;</li>
+          <li>wings, bridge and repair, parts and their quality, experience and cards.</li>
+        </ul>
+      </li>
+      <li><b>New players must finish the Training ground</b> before playing. Until then, “Launch” and “Daily challenge” are greyed out. Anyone who has played before has it completed automatically.</li>
+      <li>You can't die on the Training ground, and nothing counts toward your stats.</li>
+      <li>After the training, the game takes you straight to ship select.</li>
+      <li><b>Wave 1 reward</b>: after the first wave of a run you get 100 ₡ and a green part.</li>
+    </ul>
+  </section>
+
+  <section id="en-modes" style="--c: var(--gold)">
+    <h2>New modes</h2>
+    <h3>Boss rush</h3>
+    <ul>
+      <li>Every campaign boss, one after another. Your score is the time, and the game remembers your record.</li>
+      <li>Unlocks after you defeat each of the 5 bosses (the “Boss hunter” goal). Pick it on the ship screen: <span class="k">Mode → Boss rush</span>.</li>
+      <li>You start with blue parts, 400 credits and 2 cards.</li>
+      <li>After each boss: repair, a card, credits and a trader.</li>
+    </ul>
+    <h3>Daily challenge leaderboard</h3>
+    <ul>
+      <li>The challenge screen shows the 10 best players of the day.</li>
+      <li>To appear on it, set a nickname: <span class="k">Daily challenge → Leaderboard nickname</span>.</li>
+      <li>Without a nickname, nothing is sent.</li>
+    </ul>
+  </section>
+
+  <section id="en-goals" style="--c: var(--violet)">
+    <h2>Goals and cosmetics</h2>
+    <p class="sub">14 → 26 goals</p>
+    <ul>
+      <li>New goals include:
+        <ul>
+          <li>reach wave 30, reach wave 10 with every ship;</li>
+          <li>defeat every boss;</li>
+          <li>a wave without being hit, 10 combos in one run, 3 pacts in one run;</li>
+          <li>finish an expedition, play 5 daily challenges, mount an orange part;</li>
+          <li>shake off 15 parasites, finish “Boss rush”, destroy 3000 enemies.</li>
+        </ul>
+      </li>
+      <li>The number of goals you complete unlocks ship cosmetics:
+        <ul>
+          <li><b>colors</b>: including Blood red, Emerald, Flame, Sun;</li>
+          <li><b>engine trails</b>: Neon streak, Sparks, Rainbow, Comet tail, Plasma, Ghosts, Void;</li>
+          <li><b>hull patterns</b>: Stripes, Rivets, Lightning, Circuits, Ember, Scales, Crown, Constellation.</li>
+        </ul>
+        You pick them on the ship screen.
+      </li>
+    </ul>
+  </section>
+
+  <section id="en-parasite" style="--c: #c6ff3d">
+    <h2>New enemy: Parasite</h2>
+    <p class="sub">from wave 21</p>
+    <ul>
+      <li>Fast, doesn't shoot and deals no damage, but it latches onto your ship and <b>disables one part</b>.</li>
+      <li>The ship panel shows <span class="tag" style="color:#c6ff3d">DISABLED</span> next to that part.</li>
+      <li><b>A dash shakes it off.</b> It also drops off by itself after 15 s or at the end of the wave.</li>
+    </ul>
+  </section>
+
+  <section id="en-ship" style="--c: var(--cyan)">
+    <h2>Ship look</h2>
+    <h3>Every part has its own model</h3>
+    <ul>
+      <li><b>Nose weapons</b> (18 kinds), for example:
+        <ul>
+          <li>the minigun's barrels spin faster the longer you fire;</li>
+          <li>the railgun's rails glow while charging;</li>
+          <li>the laser's lens turns white as it heats up;</li>
+          <li>rockets disappear from the launcher when fired.</li>
+        </ul>
+      </li>
+      <li><b>Wings</b>: guns, heavy cannon, laser, mines, shield, armor plates.</li>
+      <li><b>Engines</b>: each has a different flame.</li>
+      <li><b>Bridges</b>: the radar spins, the reactor glows.</li>
+      <li>The muzzle flash appears at the end of the actual barrel, in the weapon's color.</li>
+      <li>You see the models in the game, on the ship diagram and on the ship select cards.</li>
+      <li>The part window <span class="k">Q</span> shows a <b>now → after mounting</b> preview.</li>
+    </ul>
+    <h3>Bigger ships, fair hits</h3>
+    <ul>
+      <li><b>Ships are drawn 2× bigger</b> (regular enemies a little less, bosses unchanged), so you can see more detail.</li>
+      <li><b>Hits match the ship's shape.</b> Shots into a wing now hit and damage that wing, and shots past the ship miss.</li>
+      <li><b>Parts lying on the ground</b> have their own symbol and a short name, so it's easy to tell a laser from a flamethrower.</li>
+    </ul>
+  </section>
+
+  <section id="en-menu" style="--c: var(--blue)">
+    <h2>Menus and screens</h2>
+    <h3>Main menu</h3>
+    <ul>
+      <li>“Play” is now <b>“Launch”</b>.</li>
+      <li>Order: Launch → Training ground → Daily challenge → the rest.</li>
+      <li>New <b>“Quit”</b> button.</li>
+      <li>Below the menu: your <b>closest goal</b> with progress.</li>
+      <li>Click the <b>version number</b> in the bottom-left corner to read this page inside the game.</li>
+      <li>The menu no longer scrolls, because the spacing adapts to your screen.</li>
+      <li>Ships with random gear, enemy formations and chases fly past in the background.</li>
+    </ul>
+    <h3>Ship select</h3>
+    <ul>
+      <li>Game mode first, then color, trail and pattern.</li>
+      <li>Taller cards, so the ship no longer covers the name and description.</li>
+      <li>On narrow screens the cards wrap into several rows.</li>
+    </ul>
+    <h3>Other</h3>
+    <ul>
+      <li><b>Expedition map</b>: shows the panel with credits, sector and level, and the “Level 1, 2…” labels on the side are gone.</li>
+      <li><b>The top-left panel</b> is wider, and text no longer spills outside the frame.</li>
+      <li><b>“NEW” hints</b>: the first time you meet the trader, a pact, a black hole, a convoy, a roaming boss and more, a short explanation appears at the top of the screen (once only).</li>
+      <li><b>Maps</b>: outside the Scrapyard, ship wrecks sometimes drift by, and you can take cover behind them.</li>
+    </ul>
+  </section>
+
+  <section id="en-phone" style="--c: var(--cyan)">
+    <h2>Phone</h2>
+    <ul>
+      <li><b>Right stick to aim and shoot</b> (Settings → Controls).</li>
+      <li><b>Custom button layout</b>: drag buttons, resize them, swap the sticks' sides.</li>
+      <li><b>Better auto-aim</b>: sticks to its chosen target, prefers enemies close to the ship, predicts movement better, and the ship turns faster.</li>
+    </ul>
+  </section>
+
+  <section id="en-feel" style="--c: var(--cyan)">
+    <h2>Game feel</h2>
+    <p class="sub">stronger feedback in combat</p>
+    <ul>
+      <li><b>Heavy hits</b> freeze the frame for a split second, shake the screen and flash the screen edges red.</li>
+      <li><b>Dash</b> leaves a trail of ship afterimages, with a whoosh and a light shake.</li>
+      <li>A shot passing through you mid-dash shows <b>“DODGED!”</b> with a brief slow-motion. A shot that just misses shows <b>“CLOSE CALL!”</b>.</li>
+      <li><b>Losing a part</b> scatters its debris, sounds an alarm, and the part flashes red in the ship panel.</li>
+      <li><b>Hits on enemies</b> throw sparks in the direction of the shot. Destroying an elite briefly freezes the frame.</li>
+      <li><b>Readability</b>: enemy shots have a dark outline, and the background is dimmed during a wave so enemies and shots stand out.</li>
+    </ul>
+  </section>
+
+  <section id="en-pacts" style="--c: var(--red)">
+    <h2>Pacts</h2>
+    <p class="sub">last resort</p>
+    <ul>
+      <li><b>Every penalty lasts until the end of the run.</b></li>
+      <li><b>8 pacts instead of 5</b>, with stronger rewards. Each pact can be made once per run. New: Shadow forge, Reactor hunger, Tithe.</li>
+      <li>After the pact window closes (whether you pick one or refuse), the ship gets <b>5 s of invulnerability</b> so you can escape the crowd.</li>
+      <li>The pause screen shows your active pacts and their penalties.</li>
+    </ul>
+  </section>
+
+  <section id="en-balance" style="--c: var(--orange)">
+    <h2>Balance</h2>
+    <h3>Late waves are much gentler</h3>
+    <p class="note">Simulation: how many seconds of continuous, accurate fire it takes to clear a wave with a typical set of parts and cards for that stage. Waves 1–13 are unchanged.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Wave</th><th>Before</th><th>Now</th><th style="text-align:left">&nbsp;</th></tr></thead>
+        <tbody>
+          <tr><td>13</td><td class="old">31 s</td><td class="new">34 s</td><td style="text-align:left"><span class="bar" style="width:30px"></span></td></tr>
+          <tr><td>16</td><td class="old">94 s</td><td class="new">54 s</td><td style="text-align:left"><span class="bar" style="width:47px"></span></td></tr>
+          <tr><td>21</td><td class="old">316 s</td><td class="new">85 s</td><td style="text-align:left"><span class="bar" style="width:75px"></span></td></tr>
+          <tr><td>26</td><td class="old">447 s</td><td class="new">90 s</td><td style="text-align:left"><span class="bar" style="width:79px"></span></td></tr>
+          <tr><td>28</td><td class="old">838 s</td><td class="new">114 s</td><td style="text-align:left"><span class="bar" style="width:100px"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>From wave 14, enemy health grows steadily, by 6% per wave.</li>
+      <li>Enemy damage no longer has an extra jump from wave 15.</li>
+      <li>Elites: at most 20% of enemies, with 2× health (was 35% and 2.5×).</li>
+      <li>Roaming bosses (wave 20+) have 35% of a real boss's health.</li>
+      <li>Late waves have slightly fewer enemies.</li>
+    </ul>
+    <h3>Other changes</h3>
+    <ul>
+      <li><b>Hive</b>: fires half as often and has less health (1200 instead of 1600). Two Hives no longer appear at once.</li>
+      <li><b>Microdrones</b> are 30% fewer, <b>shieldbearers</b> 20% fewer.</li>
+      <li><b>Waves 11–15</b>: enemies have 15% less health and deal 12% less damage.</li>
+    </ul>
+  </section>
+
+  <section id="en-settings" style="--c: var(--green)">
+    <h2>Settings and accessibility</h2>
+    <ul>
+      <li><b>Fullscreen</b> (Graphics).</li>
+      <li><b>Screen shake</b>: on/off.</li>
+      <li><b>Screen flashes</b>: full, reduced or off.</li>
+      <li><b>Colorblind mode</b>: a symbol appears next to each part's quality color
+        <span class="tiers"><span style="color:#e8e8e8">○ white</span><span style="color:var(--green)">● green</span><span style="color:var(--blue)">■ blue</span><span style="color:var(--violet)">◆ purple</span><span style="color:var(--orange)">★ orange</span></span>
+      </li>
+      <li><b>Anonymous statistics</b> (Other): after a run, only the wave, ship, mode and cause of death are sent, with no personal data. They help tune the difficulty. You can turn them off.</li>
+    </ul>
+  </section>
+
+  <section id="en-fixes" style="--c: var(--gold)">
+    <h2>Bug fixes</h2>
+    <ul>
+      <li><b>Dash and skill</b> stopped working mid-game (the ion storm lock never wore off).</li>
+      <li><b>Resetting progress</b> now wipes everything, as if you had never played.</li>
+      <li><b>Death screen</b> also lists the parts you lost in the last 20 s.</li>
+      <li><b>“CREDITS NaN”</b>: shooting down a Parasite broke the credit counter. Broken saves repair themselves.</li>
+      <li><b>Shop</b>: after buying a card and a part, the card window no longer disappears, and the comparison shows all weapon traits.</li>
+      <li><b>The black hole</b> no longer pulls or hurts during the break between waves.</li>
+      <li><b>Lasers</b> destroy mines and hit the convoy. <b>Rockets</b> also home in on the convoy and meteors.</li>
+      <li><b>The Eye's beams</b> stop at rocks, so you are safe behind cover.</li>
+      <li><b>Mines</b> no longer appear under your ship.</li>
+      <li><b>“Blitz” challenge</b>: the timer stops while paused and during part and card windows.</li>
+      <li><b>Guide</b>: bosses you haven't defeated yet are hidden (no name, look or description).</li>
+      <li><b>Guide</b>: enemy pictures on the Enemies tab no longer overlap each other.</li>
+      <li><b>English translation</b>: all new texts are translated, with no mix of Polish and English.</li>
+    </ul>
+  </section>
+
+  <footer>Swarmforge Arena (formerly Star Arena) · version 1.0.0c · 2.12.2026</footer>
+</main>
+</div>
+<div id="lang-pl" lang="pl" hidden>
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">Zmiany z 29 listopada – 1 grudnia 2026</div>
+    <h1>SWARMFORGE ARENA</h1>
+    <div class="version">wersja <b>1.0.0c</b></div>
+    <p class="lead">Wszystko, co zmieniło się od wczoraj, zebrane w jednym miejscu. Większość zmian to odpowiedź na Wasze uwagi z grania.</p>
+    <a class="play" href="./">ZAGRAJ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <ul class="toc" aria-label="Spis treści">
+    <li><a href="#pl-100c">2 grudnia · 1.0.0c</a></li>
+    <li><a href="#pl-100b">2 grudnia · 1.0.0b</a></li>
+    <li><a href="#pl-100a">2 grudnia · 1.0.0a</a></li>
+    <li><a href="#pl-100">1 grudnia · 1.0.0</a></li>
+    <li><a href="#pl-1161">1 grudnia · 1.16.1</a></li>
+    <li><a href="#pl-1160">1 grudnia · 1.16.0</a></li>
+    <li><a href="#pl-1155">1 grudnia · 1.15.5</a></li>
+    <li><a href="#pl-1154">1 grudnia · 1.15.4</a></li>
+    <li><a href="#pl-115">30 listopada · 1.15</a></li>
+    <li><a href="#pl-najnowsze">30 listopada · 1.14</a></li>
+    <li><a href="#pl-poligon">Poligon</a></li>
+    <li><a href="#pl-tryby">Nowe tryby</a></li>
+    <li><a href="#pl-cele">Cele i ozdoby</a></li>
+    <li><a href="#pl-pasozyt">Pasożyt</a></li>
+    <li><a href="#pl-statek">Wygląd statku</a></li>
+    <li><a href="#pl-menu">Menu i ekrany</a></li>
+    <li><a href="#pl-telefon">Telefon</a></li>
+    <li><a href="#pl-feel">Odczucia z gry</a></li>
+    <li><a href="#pl-pakty">Pakty</a></li>
+    <li><a href="#pl-balans">Balans</a></li>
+    <li><a href="#pl-ustawienia">Ustawienia</a></li>
+    <li><a href="#pl-poprawki">Poprawki</a></li>
+  </ul>
+
+  <section id="pl-100c" style="--c: var(--green)">
+    <h2>2 grudnia — wersja 1.0.0c</h2>
+    <p class="sub">najnowsze zmiany</p>
+    <ul>
+      <li><b>Każdy statek ma własny sprzęt</b>. Każda nowa część działa na każdym statku, a na swoim daje dodatkowy bonus. Wypadają też jako rzadkie łupy:
+        <ul>
+          <li><b>Forteca</b>: teraz z <b>wyrzutnią rakiet</b> i <b>mostkiem z cewką EMP</b> — co 10 s impuls niszczy wrogie pociski przy statku; Fala EMP od razu ładuje cewkę.</li>
+          <li><b>Inżynier</b>: teraz z <b>laserem</b> i <b>mostkiem warsztatowym</b> — po 5 s bez trafienia części same się naprawiają; wieżyczki +25% obrażeń i szybka naprawa przy wieżyczce.</li>
+          <li><b>Łowca</b>: teraz z <b>miotaczem płomieni</b> i <b>silnikiem pościgowym</b> — unik odnawia się 25% szybciej; w czasie Spowolnienia czasu +40% prędkości i unik 2× szybciej.</li>
+          <li><b>Pancernik</b>: <b>skrzydła z kolcami</b> (wytrzymałość 130) — zderzenia ranią wrogów, a Ty dostajesz z nich o połowę mniej; Taran +25% obrażeń za każde skrzydło.</li>
+          <li><b>Widmo</b>: <b>mostek maskujący</b> — pierwszy strzał po uniku zadaje ×2 obrażeń, a po Niewidzialności ×3.</li>
+          <li><b>Bliźniak</b>: startuje teraz ze <b>skrzydłami z dwoma działkami</b>.</li>
+        </ul>
+      </li>
+      <li><b>Wyrównane umiejętności statków</b>:
+        <ul>
+          <li><b>Przeciążenie</b> (Standard): odnowienie 30 → 22 s i od razu odnawia unik.</li>
+          <li><b>Fala EMP</b> (Forteca): zasięg 450 → 550, ogłuszenie 2,5 → 3,5 s (bossowie 1 → 1,5 s).</li>
+          <li><b>Wieżyczka</b> (Inżynier): zadaje 35% siły Twojej broni (więc nie słabnie w późnych falach), działa 20 s, naraz do 3.</li>
+          <li><b>Taran</b> (Pancernik): dodatkowo 30% życia wroga jako obrażenia (bossowie 4%), ogłuszenie 1,5 s, odnowienie 14 → 12 s.</li>
+        </ul>
+      </li>
+      <li>Poprawka: w wersji angielskiej opisy kart mogły wychodzić poza ramkę.</li>
+    </ul>
+  </section>
+
+  <section id="pl-100b" style="--c: var(--green)">
+    <h2>2 grudnia — wersja 1.0.0b</h2>
+    <p class="sub">wcześniej tego dnia</p>
+    <ul>
+      <li><b>Nowy statek: Huragan</b> (odblokowuje go nowy cel „Huragan ognia”: zniszcz łącznie 1000 wrogów). Minigun rozkręca się w 4 s zamiast 6, ma dwa <b>skrzydła z chłodnicą</b> i umiejętność <b>Pełne obroty</b>: minigun od razu osiąga pełną szybkość i przez 6 s się nie nagrzewa.</li>
+      <li><b>Nowa część: Skrzydło z chłodnicą</b> — z każdym skrzydłem minigun nagrzewa się o 15% wolniej, a w przerwach lufy tracą obroty 2× wolniej. Żebra chłodnicy świecą, gdy broń się nagrzewa. Wypada też z dronów i mikrodronów.</li>
+      <li><b>Tarczownicy</b> obracają się o 30% wolniej. <b>Ogień, mróz, prąd i grawitacja</b> przechodzą teraz przez ich tarczę, a pociski z szansą na przebicie mogą ją przebić (z połową obrażeń i napisem „PRZEBITE!”).</li>
+      <li><b>Miotacz płomieni</b>: zasięg większy o około 20%, a trafienie podpala na <b>20 s</b> (bossów na 6 s). Kolejne trafienia odnawiają ogień, ale go nie sumują — łącznie pali ponad 2× mocniej niż wcześniej. Płonący wrogowie mają pomarańczową obwódkę na minimapie.</li>
+      <li><b>Mróz</b>: wychłodzony (spowolniony) wróg dostaje +25% obrażeń od wszystkiego. Zamrożony nadal dostaje podwójne.</li>
+      <li><b>Łuk elektryczny</b>: przeskakuje na 4 wrogów zamiast 3.</li>
+    </ul>
+  </section>
+
+  <section id="pl-100a" style="--c: var(--green)">
+    <h2>2 grudnia — wersja 1.0.0a</h2>
+    <p class="sub">wcześniej tego dnia</p>
+    <ul>
+      <li><b>Kolos to taran, a nie miotacz pocisków</b>: strzela o około 60% mniej i szarżuje co trzeci atak zamiast co czwarty. Ciężka salwa ma 4 kule zamiast 5, a fala uderzeniowa to jeden pierścień z dwiema szerokimi przerwami, przez które przelecisz bez uniku. Drugi pierścień pojawia się dopiero w późniejszych sektorach, gdy Kolos straci połowę życia — z przerwami w tych samych miejscach.</li>
+      <li>Telemetria zapisuje teraz także poziom Warsztatu, żeby sprawdzić, jak trudni są bossowie dla graczy bez stałych ulepszeń.</li>
+    </ul>
+  </section>
+
+  <section id="pl-100" style="--c: var(--gold)">
+    <h2>1 grudnia — Swarmforge Arena 1.0.0: nowy adres</h2>
+    <p class="sub">dzień wcześniej</p>
+    <ul>
+      <li><b>Gra ma nowy adres: <a href="https://banoprzecie.github.io/swarmforge-arena/">banoprzecie.github.io/swarmforge-arena</a></b>. Stary adres (…/gwiezdna-arena/) tylko automatycznie tu przekierowuje. Zaktualizuj zakładki — a jeśli gra jest dodana do ekranu głównego telefonu, dodaj ją jeszcze raz z nowego adresu.</li>
+      <li><b>Postęp przechodzi z Tobą</b>: zapisy, rdzenie z Warsztatu, cele i ustawienia zostają, bo oba adresy są w tej samej witrynie.</li>
+      <li><b>Numeracja wersji zaczyna się od nowa od 1.0.0</b> razem z nową nazwą. Wersje 1.x–1.16 poniżej to okres testów pod roboczą nazwą (Gwiezdna Arena).</li>
+    </ul>
+  </section>
+
+  <section id="pl-1161" style="--c: var(--green)">
+    <h2>1 grudnia — wersja 1.16.1: gra nazywa się Swarmforge Arena</h2>
+    <p class="sub">wcześniej tego dnia</p>
+    <ul>
+      <li><b>Ostateczna nazwa: Swarmforge Arena</b> (w skrócie Swarmforge) — rój dronów z fabryki Rdzenia AI i Ty, który walczysz z nim na arenie. „Droneforge” z wersji 1.16.0 okazało się zbyt bliskie istniejącemu znakowi towarowemu firmy produkującej drony, więc zmieniliśmy nazwę jeszcze przed stroną na Steamie. Ikona zostaje ta sama. Postęp, zapisy i ustawienia zostają bez zmian.</li>
+    </ul>
+  </section>
+
+  <section id="pl-1160" style="--c: var(--green)">
+    <h2>1 grudnia — wersja 1.16.0: nowa nazwa i ikona</h2>
+    <p class="sub">wcześniej tego dnia</p>
+    <ul>
+      <li><b>Nowa nazwa: Droneforge</b> i nowa ikona (dron ze świecącym okiem sensora w neonowej bramie fabryki, oświetlony żarem kuźni). Zniknął podtytuł pod nazwą w menu głównym. Postęp, zapisy i ustawienia zostają bez zmian.</li>
+      <li><b>Duży napis „CZĘŚĆ ZNISZCZONA”</b>: po utracie części jej nazwa (np. LEWE SKRZYDŁO) pojawia się dużymi literami na środku ekranu z osobnym dźwiękiem, więc od razu wiesz, co padło — zwłaszcza na telefonie.</li>
+      <li><b>Puls gotowego uniku i umiejętności</b>: przyciski (telefon) i ikony (PC) błyskają w chwili odnowienia i delikatnie pulsują, dopóki są gotowe. Umiejętność dodatkowo krótko dzwoni.</li>
+      <li><b>Postęp zestawu na łupach</b>: leżąca część z zestawu, który już zbierasz, ma zieloną plakietkę „2/3” (ile części zestawu będziesz mieć po jej założeniu). Pokazują to też oferty handlarza.</li>
+      <li><b>Jedna opcja „Automatyczne strzelanie”</b> zamiast osobnego strzelania i celowania: po włączeniu statek sam celuje i strzela.</li>
+      <li><b>Minimapę można wyłączyć</b> (Ustawienia → Grafika). Wtedy kolorowe strzałki wokół statku wskazują łupy poza ekranem (części w kolorze jakości, bonusy, handlarza i schowek).</li>
+      <li><b>Dotknij części, żeby ją obejrzeć</b> (telefon): zamiast podlatywać i naciskać Q, wystarczy stuknąć część na ekranie, żeby otworzyć jej okno.</li>
+      <li><b>Telefony</b>: na niskich ekranach minimapa zajmuje najwyżej 20% wysokości, a przyciski dotykowe są trochę wyżej nad dolną krawędzią (dalej od paska gestów).</li>
+    </ul>
+  </section>
+
+  <section id="pl-1155" style="--c: var(--green)">
+    <h2>1 grudnia — wersja 1.15.5</h2>
+    <p class="sub">wcześniej tego dnia</p>
+    <ul>
+      <li><b>Dogrywka i gra bez końca się zapisują</b>: po wygranej i wybraniu „Kontynuuj bez końca — fala 31+” wyjście do menu kasowało podejście. Teraz gra zapisuje się na początku każdej fali, a w menu głównym pojawia się <b>„Kontynuuj dogrywkę (fala N)”</b>. To osobny zapis, więc nie nadpisuje zapisanej kampanii ani wyprawy.</li>
+      <li><b>Szybsze fale po 30. fali</b>: na fali 31 wrogowie przylatują o 40% szybciej i z każdą falą jeszcze szybciej (do 4× od fali 40). Gdy na arenie zostaje mniej niż 6 wrogów, kolejni przylatują grupami po 4, więc nie trzeba już czekać na maruderów.</li>
+      <li><b>Łatwiej zebrać bonusy</b>: zasięg podnoszenia bonusów czasowych i naprawy jest 3× większy.</li>
+      <li><b>Większy magazyn</b>: nowe ulepszenie w Warsztacie dodaje miejsca w magazynie (łącznie do 5, 15 / 25 / 40 / 60 ◆). W schowku można zostawić kilka części — cały statek — i wszystkie zamontujesz na starcie następnej kampanii (dwa skrzydła trafiają na lewe i prawe, nadmiar na to samo miejsce do ładowni). Gdy magazyn jest pełny, nowa część zastępuje najstarszą.</li>
+    </ul>
+  </section>
+
+  <section id="pl-1154" style="--c: var(--green)">
+    <h2>1 grudnia — wersja 1.15.4</h2>
+    <p class="sub">wcześniej tego dnia</p>
+    <ul>
+      <li><b>Łagodniejszy Kolos w 2. sektorze</b> (fala 10 kampanii, na której kończyło się najwięcej gier): o 20% mniejsze obrażenia od pocisków i taranowania. Wszędzie Kolos przed szarżą staje i miga na czerwono z rosnącym pierścieniem (0,9 s w 2. sektorze, 0,6 s gdzie indziej), więc jest czas na unik w bok.</li>
+      <li><b>Wyraźniejsze celowanie snajpera</b>: celuje 1,3 s zamiast 1,0 s, kierunek ustala 0,4 s przed strzałem (było 0,2 s), a ustalona linia robi się czerwona i miga. Linia jest grubsza i nie cienieje przy oddalonej kamerze.</li>
+      <li><b>Miotacz płomieni widoczny na telefonie</b>: przy niskiej jakości grafiki (na telefonach często włączanej automatycznie) płomienie w ogóle się nie rysowały. Teraz zawsze widać pomarańczowe kłęby ognia.</li>
+      <li><b>Łupy nie wypadają już za mapę</b>, np. z konwoju zniszczonego przy krawędzi.</li>
+      <li><b>Domyślnie angielski</b>: przy pierwszym uruchomieniu gra startuje po angielsku (zmiana klawiszem L w menu głównym albo w Ustawieniach). Kto już grał, zostaje przy polskim.</li>
+      <li><b>Dokładniejsze anonimowe statystyki</b>: łączny czas gry (także po wczytaniu zapisu), sposób ostatniego trafienia (pocisk, zderzenie, szarża, promień, mina…) i ile życia zostało bossowi.</li>
+    </ul>
+  </section>
+
+  <section id="pl-115" style="--c: var(--green)">
+    <h2>30 listopada — wersje 1.15.0–1.15.3</h2>
+    <p class="sub">dzień wcześniej</p>
+    <ul>
+      <li><b>Drony ze szczegółowymi modelami</b>: każdy wróg to teraz wyraźnie dron z tej samej fabryki, sterowany przez Rdzeń AI — ciemne, opancerzone kadłuby, świecące „oko” sensora w kolorze typu, dysze i detale roli (działka, taran, celownik snajpera, ramiona naprawcze, bęben z minami, wirniki kwadrokoptera, emiter tarczy, wieża z podwójnym działem). W Poradniku nowa sekcja „Historia”.</li>
+      <li><b>Ikony efektów</b>: zamiast linijek tekstu rząd ikon pod lewym górnym panelem pokazuje unik i umiejętność (z odliczaniem), generator tarczy, bonusy czasowe, aktywne pakty z ich karą, mutatory, zestawy, klątwy i pasożyty. Na PC po najechaniu myszą pojawia się opis.</li>
+      <li><b>Podpowiedzi samouczka pokazują się tylko raz</b> — na zawsze, a nie w każdej grze.</li>
+      <li><b>Mocniejsze efekty</b>: dłuższa stop-klatka przy mocnym trafieniu, utracie części i zniszczeniu elity, mikro-stop przy dużych dronach, dźwięk „kasy” przy kredytach i duże „+N ₡ za falę” z krótką fanfarą po każdej fali.</li>
+      <li><b>Większe przyciski na telefonie</b>: na ekranie dotykowym wszystko jest o 30% większe (menu, przyciski i sama gra), a menu główne ma dwie kolumny dużych przycisków.</li>
+      <li><b>Bossowie to też maszyny z fabryki</b> (1.15.1): Matka Roju to lotniskowiec dronów z otwieranymi hangarami, Kolos — opancerzony taran z płytami, pługiem i bocznymi silnikami, Oko — mechaniczny sensor z przysłoną jak w aparacie, Ul — fabryka z dronami w komórkach, a Strażnik Areny — obrońca Rdzenia AI z ramionami-działami i świecącym rdzeniem. Wszystkie sygnały walki zostały (tarcze, kierunek źrenicy i kolory promieni, krąg roju, fazy Strażnika).</li>
+      <li><b>Kamera jest oddalona</b> (1.15.1): na PC widać ok. 20% więcej areny, a na telefonie ok. 50% więcej, więc większe modele nie zasłaniają już ekranu.</li>
+      <li><b>Minimapa na telefonie na dole</b> (1.15.2): nie zasłania już środka ekranu i jest o 10% mniejsza. Przycisk „Dalej” między falami jest tuż nad nią.</li>
+      <li><b>Schemat statku w kolorach jakości</b> (1.15.3): w HUD każda część — wypełnienie, kontur i model broni, skrzydła, silnika i mostka — ma kolor swojej jakości. Wytrzymałość widać po jasności, zniszczona część jest szara.</li>
+      <li><b>Naprawiony miotacz płomieni</b> (1.15.3): ogień sięgał tylko ok. 200 px, a drony trzymają się 200–320 px od statku i cofają, więc prawie nigdy ich nie trafiał. Zasięg wynosi teraz ok. 330 px.</li>
+      <li><b>Rzadziej dobre łupy na początku</b> (1.15.3): w 1. fali dron daje białą 76% / zieloną 19% / niebieską 5% (było 61/25/10 i jeszcze 4% fioletowych i pomarańczowych). Fioletowe ze zwykłych wrogów wypadają od 4. fali, pomarańczowe od 8., przeklęte od 5. Późne fale dalej hojne.</li>
+      <li><b>Części ostatniej szansy</b> (1.15.3): klątwę do końca gry zostawia tylko Ostatnie Tchnienie. Klątwy Skrzydła Upiora, Silnika Kamikadze i Serca Pustki działają tylko, dopóki część jest założona.</li>
+    </ul>
+  </section>
+
+  <section id="pl-najnowsze" style="--c: var(--gold)">
+    <h2>30 listopada — wersje 1.14.14–1.14.20</h2>
+    <p class="sub">najnowsze zmiany</p>
+    <ul>
+      <li><b>Naprawione zderzenia</b>: po wleceniu we wroga obrażenia mogły naliczać się co klatkę, aż ratował dopiero pakt. Teraz zderzenie rani raz, odpycha statek od wroga i daje 0,5 s ochrony.</li>
+      <li><b>Dogrywka</b>: po wygranej Kampanii albo Wyprawie możesz nacisnąć <b>„Kontynuuj bez końca — fala 31+”</b> i lecieć dalej tym samym statkiem, z tymi samymi częściami i kartami (z pełną naprawą). Od fali 31 z każdą falą jest więcej i silniejszych wrogów, więcej elit i rzadkich wrogów (naprawiacze, minowce, zabójcy, pasożyty), zawsze co najmniej jeden wędrowny boss, a od fali 40 dwóch bossów naraz. Rdzenie za dogrywkę liczą się tylko za fale po zwycięstwie.</li>
+      <li><b>Każda broń ma własną muzykę</b> (18 utworów), każdy w wersji spokojnej, bitwy, większej bitwy, bossa i ostatniej szansy:
+        <ul>
+          <li>bronie balistyczne: perkusyjnie i agresywnie — im więcej pocisków na sekundę, tym szybciej i gęściej (najdziksza jest muzyka miniguna);</li>
+          <li>bronie rakietowe: opera — chór, kotły, sopran;</li>
+          <li>bronie laserowe: synthwave — równy bit, precyzyjne arpeggio;</li>
+          <li>bronie żywiołowe: klasycznie — ogniste smyczki, zimowa sonata z dzwonkami, burzowe pizzicato i organowa fuga grawitacji.</li>
+          <li>Ostatnie Tchnienie (broń ostatniej szansy): bardzo agresywne techno — przesterowana stopa, kwasowy bas, 150–180 BPM.</li>
+        </ul>
+      </li>
+      <li><b>Pociski wrogów są o 10% wolniejsze</b>.</li>
+      <li><b>Karta „Recykling”</b> wypada ok. 3× rzadziej i przestaje się pojawiać, gdy masz już +10 naprawy na wroga.</li>
+      <li><b>Tryb telefonu</b>: gra sama wykrywa telefon lub tablet. Na ekranie dotykowym HUD jest minimalny: w lewym górnym rogu tylko kredyty, w lewym dolnym procenty wytrzymałości części (bez nazw), po prawej nic. Mapa jest czytelniejsza, a przycisk „Dalej / Odeślij handlarza” pojawia się na dole pod mapą tylko wtedy, gdy można pominąć czekanie. Na ekranie dotykowym wrogowie są o 10% wolniejsi, a ich pociski o 15%.</li>
+      <li><b>Koniec fali usuwa pociski wrogów</b>, więc nie da się już zginąć po wygranej fali.</li>
+      <li><b>Skrytka</b> pojawia się teraz także w Wyprawie (wcześniej tylko w Kampanii) i nigdy nie przepada, także na trasie „Szybki kurs”.</li>
+      <li><b>Uszkodzone karty</b> nie wypadają już od 12. poziomu gracza.</li>
+      <li><b>Pomoc w celowaniu na telefonie</b>: na ekranie dotykowym pociski lekko skręcają w stronę wroga przed nimi (do ok. 30°) i trafiają z odrobinę większej odległości. Można ją wyłączyć w Ustawieniach → Sterowanie. Na PC bez zmian.</li>
+      <li><b>Menu główne już się nie przewija</b>: na mniejszych ekranach (np. telefon w poziomie) całe menu zmniejsza się, żeby się zmieściło.</li>
+      <li><b>Słabsze bronie wzmocnione</b> (obrażenia na sekundę w pojedynczego wroga, przed → teraz):
+        <ul>
+          <li>Złomiotacz: 70 → 119 (strzela szybciej i mocniej);</li>
+          <li>Miotacz płomieni: 96 → 144 i dłuższy zasięg (ok. 220 → 310);</li>
+          <li>Łuk elektryczny: 69 → 93;</li>
+          <li>Działo grawitacyjne: 38 → 67 (dalej najlepsze na grupy);</li>
+          <li>Działo mrozu: 126 → 143; Działo odłamkowe: 76 → 94; Działo rozpryskowe: dłuższy zasięg.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <div class="highlights">
+    <div class="hl" style="--c: var(--green)"><strong>Poligon</strong><span>Nowy samouczek, obowiązkowy dla nowych graczy.</span></div>
+    <div class="hl" style="--c: var(--gold)"><strong>Bossowie po kolei</strong><span>Nowy tryb na czas i tablica wyników wyzwania dnia.</span></div>
+    <div class="hl" style="--c: var(--cyan)"><strong>Modele części</strong><span>Minigun ma kręcące się lufy, laser świecącą soczewkę. Każda część wygląda inaczej.</span></div>
+    <div class="hl" style="--c: var(--violet)"><strong>26 celów</strong><span>Zamiast 14, a za nie nowe kolory, ślady silnika i wzory kadłuba.</span></div>
+    <div class="hl" style="--c: #c6ff3d"><strong>Pasożyt</strong><span>Nowy wróg, który przyczepia się do statku i wyłącza części.</span></div>
+    <div class="hl" style="--c: var(--orange)"><strong>Łagodniejsze późne fale</strong><span>Fala 21 trwa ok. 1,5 min ognia zamiast ponad 5 min.</span></div>
+  </div>
+
+  <section id="pl-poligon" style="--c: var(--green)">
+    <h2>Poligon</h2>
+    <p class="sub">samouczek w menu głównym</p>
+    <ul>
+      <li>11 krótkich lekcji z nieruchomymi celami, które nie strzelają:
+        <ul>
+          <li>lot i silnik, unik, broń;</li>
+          <li>odrzut i KOMBO o skałę, mróz, laser;</li>
+          <li>skrzydła, mostek i naprawa, części i ich jakość, doświadczenie i karty.</li>
+        </ul>
+      </li>
+      <li><b>Nowi gracze muszą ukończyć Poligon</b>, zanim zaczną grać. Do tego czasu „Wyrusz” i „Codzienne wyzwanie” są wyszarzone. Kto już wcześniej grał, ma Poligon zaliczony automatycznie.</li>
+      <li>Na Poligonie nie da się zginąć i nic nie liczy się do statystyk.</li>
+      <li>Po szkoleniu gra przenosi prosto do wyboru statku.</li>
+      <li><b>Nagroda za 1. falę</b>: po pierwszej fali każdej gry dostajesz 100 ₡ i zieloną część.</li>
+    </ul>
+  </section>
+
+  <section id="pl-tryby" style="--c: var(--gold)">
+    <h2>Nowe tryby</h2>
+    <h3>Bossowie po kolei</h3>
+    <ul>
+      <li>Wszyscy bossowie kampanii jeden po drugim. Wynikiem jest czas, a gra zapamiętuje rekord.</li>
+      <li>Odblokowuje się po pokonaniu każdego z 5 bossów (cel „Łowca bossów”). Wybierasz go przy wyborze statku: <span class="k">Tryb → Bossowie po kolei</span>.</li>
+      <li>Start z niebieskimi częściami, 400 kredytami i 2 kartami.</li>
+      <li>Po każdym bossie: naprawa, karta, kredyty i handlarz.</li>
+    </ul>
+    <h3>Tablica wyników codziennego wyzwania</h3>
+    <ul>
+      <li>Na ekranie wyzwania widać 10 najlepszych graczy dnia.</li>
+      <li>Żeby się na niej pojawić, wpisz pseudonim: <span class="k">Codzienne wyzwanie → Pseudonim do tablicy wyników</span>.</li>
+      <li>Bez pseudonimu nic nie jest wysyłane.</li>
+    </ul>
+  </section>
+
+  <section id="pl-cele" style="--c: var(--violet)">
+    <h2>Cele i ozdoby</h2>
+    <p class="sub">14 → 26 celów</p>
+    <ul>
+      <li>Nowe cele, m.in.:
+        <ul>
+          <li>fala 30, fala 10 każdym statkiem;</li>
+          <li>pokonaj każdego bossa;</li>
+          <li>fala bez trafienia, 10 komb w jednej grze, 3 pakty w jednej grze;</li>
+          <li>ukończ wyprawę, 5 wyzwań dnia, zamontuj pomarańczową część;</li>
+          <li>strząśnij 15 pasożytów, ukończ „Bossowie po kolei”, 3000 zniszczonych wrogów.</li>
+        </ul>
+      </li>
+      <li>Za liczbę zaliczonych celów odblokowujesz ozdoby statku:
+        <ul>
+          <li><b>kolory</b>: m.in. Krwawa czerwień, Szmaragd, Płomień, Słońce;</li>
+          <li><b>ślady silnika</b>: Neonowa smuga, Iskry, Tęcza, Ogon komety, Plazma, Duchy, Pustka;</li>
+          <li><b>wzory kadłuba</b>: Paski, Nity, Błyskawica, Obwody, Żar, Łuski, Korona, Gwiazdozbiór.</li>
+        </ul>
+        Wybierasz je przy wyborze statku.
+      </li>
+    </ul>
+  </section>
+
+  <section id="pl-pasozyt" style="--c: #c6ff3d">
+    <h2>Nowy wróg: Pasożyt</h2>
+    <p class="sub">od fali 21</p>
+    <ul>
+      <li>Szybki, nie strzela i nie zadaje obrażeń, ale przyczepia się do statku i <b>wyłącza jedną część</b>.</li>
+      <li>W panelu statku przy tej części pojawia się napis <span class="tag" style="color:#c6ff3d">WYŁĄCZ.</span>.</li>
+      <li><b>Unik go strząsa.</b> Sam odpada po 15 s albo na koniec fali.</li>
+    </ul>
+  </section>
+
+  <section id="pl-statek" style="--c: var(--cyan)">
+    <h2>Wygląd statku</h2>
+    <h3>Każda część ma własny model</h3>
+    <ul>
+      <li><b>Broń w dziobie</b> (18 rodzajów), np.:
+        <ul>
+          <li>minigun ma lufy, które kręcą się coraz szybciej;</li>
+          <li>działo szynowe ma szyny świecące przy ładowaniu;</li>
+          <li>laser ma soczewkę, która bieleje od gorąca;</li>
+          <li>rakiety znikają z wyrzutni po strzale.</li>
+        </ul>
+      </li>
+      <li><b>Skrzydła</b>: działka, ciężkie działo, laser, miny, tarcza, pancerz.</li>
+      <li><b>Silniki</b>: każdy ma inny płomień.</li>
+      <li><b>Mostki</b>: radar się kręci, reaktor świeci.</li>
+      <li>Błysk wystrzału pojawia się na końcu prawdziwej lufy, w kolorze broni.</li>
+      <li>Modele widać w grze, na schemacie statku i na kartach wyboru statku.</li>
+      <li>W oknie części <span class="k">Q</span> widać podgląd <b>teraz → po zamontowaniu</b>.</li>
+    </ul>
+    <h3>Większe statki, uczciwe trafienia</h3>
+    <ul>
+      <li><b>Statki są rysowane 2× większe</b> (zwykli wrogowie trochę mniej, bossowie bez zmian), więc widać więcej szczegółów.</li>
+      <li><b>Trafienia pasują do kształtu statku.</b> Pociski w skrzydło trafiają i uszkadzają skrzydło, a pociski obok statku chybiają.</li>
+      <li><b>Części leżące na ziemi</b> mają własny symbol i krótką nazwę, więc łatwo odróżnić np. laser od miotacza ognia.</li>
+    </ul>
+  </section>
+
+  <section id="pl-menu" style="--c: var(--blue)">
+    <h2>Menu i ekrany</h2>
+    <h3>Menu główne</h3>
+    <ul>
+      <li>„Graj” nazywa się teraz <b>„Wyrusz”</b>.</li>
+      <li>Kolejność: Wyrusz → Poligon → Codzienne wyzwanie → reszta.</li>
+      <li>Nowy przycisk <b>„Wyjdź”</b>.</li>
+      <li>Pod menu: <b>najbliższy cel</b> z postępem.</li>
+      <li>Kliknięcie <b>numeru wersji</b> w lewym dolnym rogu pokazuje tę stronę w grze.</li>
+      <li>Menu nie przewija się, bo odstępy dopasowują się do ekranu.</li>
+      <li>W tle przelatują statki z losowym sprzętem, wrogie klucze i pościgi.</li>
+    </ul>
+    <h3>Wybór statku</h3>
+    <ul>
+      <li>Najpierw tryb gry, potem kolor, ślad i wzór.</li>
+      <li>Wyższe karty, więc statek nie zasłania nazwy i opisu.</li>
+      <li>Na wąskim ekranie karty układają się w kilka rzędów.</li>
+    </ul>
+    <h3>Pozostałe</h3>
+    <ul>
+      <li><b>Mapa wyprawy</b>: widać panel z kredytami, sektorem i poziomem, a zniknęły napisy „Poziom 1, 2…” z boku.</li>
+      <li><b>Panel w lewym górnym rogu</b> jest szerszy, a tekst nie wychodzi za ramkę.</li>
+      <li><b>Podpowiedzi „NOWOŚĆ”</b>: gdy pierwszy raz trafisz na handlarza, pakt, czarną dziurę, konwój, wędrownego bossa i inne, u góry ekranu pojawia się krótkie wyjaśnienie (raz na zawsze).</li>
+      <li><b>Mapy</b>: poza Złomowiskiem czasem dryfują wraki statków, za którymi można się schować.</li>
+    </ul>
+  </section>
+
+  <section id="pl-telefon" style="--c: var(--cyan)">
+    <h2>Telefon</h2>
+    <ul>
+      <li><b>Prawa gałka do celowania i strzelania</b> (Ustawienia → Sterowanie).</li>
+      <li><b>Własny układ przycisków</b>: przeciąganie, zmiana rozmiaru, zamiana stron gałek.</li>
+      <li><b>Lepsze autocelowanie</b>: trzyma się wybranego celu, woli wrogów blisko statku, lepiej przewiduje ruch, a statek szybciej się obraca.</li>
+    </ul>
+  </section>
+
+  <section id="pl-feel" style="--c: var(--cyan)">
+    <h2>Odczucia z gry</h2>
+    <p class="sub">mocniejsze efekty w walce</p>
+    <ul>
+      <li><b>Mocne trafienie</b> zatrzymuje obraz na ułamek sekundy, wstrząsa ekranem, a krawędzie ekranu błyskają na czerwono.</li>
+      <li><b>Unik</b> zostawia smugę „duchów” statku, z szumem i lekkim wstrząsem.</li>
+      <li>Pocisk, który przeleciał przez statek w trakcie uniku, daje napis <b>„UNIK!”</b> i krótkie spowolnienie. Pocisk, który minął statek o włos, daje napis <b>„O WŁOS!”</b>.</li>
+      <li><b>Utrata części</b>: odłamki tej części, alarm i mignięcie części na czerwono w panelu statku.</li>
+      <li><b>Trafienia we wrogów</b> sypią iskrami w kierunku lotu pocisku. Zniszczenie elity na chwilę zatrzymuje obraz.</li>
+      <li><b>Czytelność</b>: pociski wrogów mają ciemną obwódkę, a tło w trakcie fali jest przygaszone, więc wrogowie i pociski lepiej się odcinają.</li>
+    </ul>
+  </section>
+
+  <section id="pl-pakty" style="--c: var(--red)">
+    <h2>Pakty</h2>
+    <p class="sub">ostatnia deska ratunku</p>
+    <ul>
+      <li><b>Każda kara trwa do końca gry.</b></li>
+      <li><b>8 paktów zamiast 5</b>, z mocniejszymi nagrodami. Każdy pakt można zawrzeć raz na grę. Nowe: Kuźnia cienia, Głód reaktora, Dziesięcina.</li>
+      <li>Po zamknięciu okna paktu (wybór albo odmowa) statek ma <b>5 s niewrażliwości</b>, żeby zdążyć uciec z tłumu.</li>
+      <li>W pauzie widać aktywne pakty i ich kary.</li>
+    </ul>
+  </section>
+
+  <section id="pl-balans" style="--c: var(--orange)">
+    <h2>Balans</h2>
+    <h3>Późne fale są dużo łagodniejsze</h3>
+    <p class="note">Symulacja: ile sekund ciągłego, celnego ognia trzeba na wyczyszczenie fali przy typowym zestawie części i kart na danym etapie. Fale 1–13 są bez zmian.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fala</th><th>Przed</th><th>Teraz</th><th style="text-align:left">&nbsp;</th></tr></thead>
+        <tbody>
+          <tr><td>13</td><td class="old">31 s</td><td class="new">34 s</td><td style="text-align:left"><span class="bar" style="width:30px"></span></td></tr>
+          <tr><td>16</td><td class="old">94 s</td><td class="new">54 s</td><td style="text-align:left"><span class="bar" style="width:47px"></span></td></tr>
+          <tr><td>21</td><td class="old">316 s</td><td class="new">85 s</td><td style="text-align:left"><span class="bar" style="width:75px"></span></td></tr>
+          <tr><td>26</td><td class="old">447 s</td><td class="new">90 s</td><td style="text-align:left"><span class="bar" style="width:79px"></span></td></tr>
+          <tr><td>28</td><td class="old">838 s</td><td class="new">114 s</td><td style="text-align:left"><span class="bar" style="width:100px"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>Od fali 14 życie wrogów rośnie spokojnie, o 6% na falę.</li>
+      <li>Obrażenia wrogów nie mają już dodatkowego skoku od fali 15.</li>
+      <li>Elity: najwyżej 20% wrogów z 2× życiem (było 35% i 2,5×).</li>
+      <li>Wędrowni bossowie (fala 20+) mają 35% życia prawdziwego bossa.</li>
+      <li>Późne fale są trochę mniej liczne.</li>
+    </ul>
+    <h3>Pozostałe zmiany</h3>
+    <ul>
+      <li><b>Ul</b>: strzela o połowę rzadziej i ma mniej życia (1200 zamiast 1600). Nie pojawią się już dwa Ule naraz.</li>
+      <li><b>Mikrodronów</b> jest 30% mniej, <b>tarczowników</b> 20% mniej.</li>
+      <li><b>Fale 11–15</b>: wrogowie mają 15% mniej życia i zadają 12% mniej obrażeń.</li>
+    </ul>
+  </section>
+
+  <section id="pl-ustawienia" style="--c: var(--green)">
+    <h2>Ustawienia i dostępność</h2>
+    <ul>
+      <li><b>Pełny ekran</b> (Grafika).</li>
+      <li><b>Wstrząsy ekranu</b>: wł./wył.</li>
+      <li><b>Błyski ekranu</b>: pełne, słabsze albo wyłączone.</li>
+      <li><b>Tryb dla daltonistów</b>: obok koloru jakości części pojawia się znak
+        <span class="tiers"><span style="color:#e8e8e8">○ biała</span><span style="color:var(--green)">● zielona</span><span style="color:var(--blue)">■ niebieska</span><span style="color:var(--violet)">◆ fioletowa</span><span style="color:var(--orange)">★ pomarańczowa</span></span>
+      </li>
+      <li><b>Anonimowe statystyki</b> (Inne): po grze wysyłana jest tylko fala, statek, tryb i przyczyna końca, bez danych osobowych. Pomagają ustawić trudność. Można je wyłączyć.</li>
+    </ul>
+  </section>
+
+  <section id="pl-poprawki" style="--c: var(--gold)">
+    <h2>Poprawki błędów</h2>
+    <ul>
+      <li><b>Unik i umiejętność</b> przestawały działać w środku gry (blokada z burzy jonowej nie mijała).</li>
+      <li><b>Reset postępu</b> czyści teraz wszystko, tak jakbyś nigdy nie grał.</li>
+      <li><b>Ekran śmierci</b> pokazuje też części utracone w ostatnich 20 s.</li>
+      <li><b>„KREDYTY NaN”</b>: zestrzelenie Pasożyta psuło licznik kredytów. Zepsute zapisy naprawiają się same.</li>
+      <li><b>Sklep</b>: po kupieniu karty i części okno karty już nie znika, a porównanie pokazuje wszystkie cechy broni.</li>
+      <li><b>Czarna dziura</b> nie wciąga i nie rani w przerwie między falami.</li>
+      <li><b>Lasery</b> niszczą miny i trafiają konwój. <b>Rakiety</b> lecą też w konwój i meteoryty.</li>
+      <li><b>Promienie Oka</b> zatrzymują się na skałach, więc za osłoną jesteś bezpieczny.</li>
+      <li><b>Miny</b> nie pojawiają się pod statkiem.</li>
+      <li><b>Wyzwanie „Błyskawica”</b>: czas stoi w pauzie i przy oknach części i kart.</li>
+      <li><b>Poradnik</b>: bossowie, których jeszcze nie pokonałeś, są zakryci (bez nazwy, wyglądu i opisu).</li>
+      <li><b>Poradnik</b>: obrazki wrogów w zakładce Wrogowie nie nachodzą już na siebie.</li>
+      <li><b>Tłumaczenie na angielski</b>: wszystkie nowe teksty są przetłumaczone, bez mieszanki polskiego z angielskim.</li>
+    </ul>
+  </section>
+
+  <footer>Swarmforge Arena (dawniej Gwiezdna Arena) · wersja 1.0.0c · 2.12.2026</footer>
+</main>
+
+</div>
+<script>
+(function () {
+  var en = document.getElementById('lang-en'), pl = document.getElementById('lang-pl');
+  var titles = { en: 'Swarmforge Arena — what\'s new', pl: 'Swarmforge Arena — co nowego' };
+  function setLang(l) {
+    en.hidden = l !== 'en'; pl.hidden = l !== 'pl';
+    document.documentElement.lang = l;
+    document.title = titles[l];
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'); });
+    try { localStorage.setItem('arenaNotesLang', l); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+  var start = 'en';
+  if (location.hash === '#pl' || location.hash.indexOf('#pl-') === 0) start = 'pl';
+  else if (location.hash === '#en' || location.hash.indexOf('#en-') === 0) start = 'en';
+  else { try { var s = localStorage.getItem('arenaNotesLang'); if (s === 'pl' || s === 'en') start = s; } catch (e) {} }
+  setLang(start);
+  // otwarte w grze (nakładka): „Zagraj” wraca do gry zamiast ładować ją drugi raz
+  var inGame = false; try { inGame = window.parent !== window && typeof window.parent.closeNotes === 'function'; } catch (e) {}
+  if (inGame) document.querySelectorAll('.play').forEach(function (a) {
+    a.textContent = a.closest('#lang-pl') ? 'WRÓĆ DO GRY' : 'BACK TO GAME';
+    a.addEventListener('click', function (e) { e.preventDefault(); window.parent.closeNotes(); });
+  });
+})();
+</script>
+
+</body>
+</html>
